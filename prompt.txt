@@ -1,0 +1,18 @@
+Kamu builder make.fun untuk batch-20261211. Sarip (@sarip) memberi perintah SUBMIT OTOMATIS. Kerja di ~/workspace/makefun, batch dir ~/workspace/makefun/batch-20261211.
+
+KONTEKS WAJIB:
+- Baca dan ikuti ~/workspace/custom-skills/makefun_bounty_entry/SKILL.md (kit level harus ≥13, re-download bila di bawah itu; README repo harus bawa 3 badge sebagai LINK ke halaman bounty, badge ketiga reward.svg, + About repo homepage bounty + topic makefun, kalau tidak HTTP 422; grade lokal sebelum submit; kit check; cek kuota SEBELUM submit; submit pakai --keypair).
+- API key di ~/.makefun/credentials (mode 600), keypair di ~/workspace/makefun/makefun-keypair.json. JANGAN PERNAH mencetak API key, isi keypair, atau claim code ke log/tool output/file log. Claim code + submission id hanya di laporan akhir kamu ke saya (koordinator) dan di file summary JSON.
+- Helper API: ~/workspace/makefun/mf_api.py (contoh: python3 mf_api.py /api/competitions/<slug>/requirements). Kalau curl 52, retry atau ganti jalur curl langsung --http1.1 dengan key dari ~/.makefun/credentials di dalam subprocess (key TIDAK pernah dicetak) — lihat ~/AGENTS.md.
+- Kit CLI HANYA jalan dengan ~/node22/bin/node v22.23.5 (Node sistem v24 rusak untuk kit).
+- Kuota harian akun: cap 5, terpakai 0 per 09:09 WIB, reset 2026-12-12T00:00Z. Cek GET /api/competitions/<slug>/quota SEBELUM submit; kalau can_submit false, JANGAN submit, laporkan kuota habis.
+- Untuk entri teks satu baris: buat teks DISTINCTIVE (bukan kata/frasa umum), cek dulu apakah teks yang sama sudah ada di entri/leaderboard bounty itu. Tiap bounty harus punya teks yang berbeda.
+- GATE EKSEKUSI: bila ada security check yang mem-flag executable code pada build, JANGAN submit — laporkan sebagai "butuh persetujuan Sarip" dengan alasannya.
+- Bila prerequisite terblokir (akun berbayar, YouTube, Windows/macOS, dsb.) atau deadline sudah lewat saat kamu mulai, lewati dan laporkan alasannya.
+
+TUGAS KAMU — 3 bounty teks satu baris, kerjakan berurutan sesuai deadline:
+1. Slug: u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e — "One Line: The Moon's Review of Earth" — $2.00 — tutup 2026-12-12T05:45Z (12:45 WIB besok).
+2. Slug: u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0 — "One Line for 2027: Bitcoin and AI" — $2.00 — tutup 2026-12-12T15:45Z (22:45 WIB besok).
+3. Slug: u-toan-dinh-standup-status-the-ai-agent-one-liner-8e09f415 — "Standup Status: The AI Agent One-Liner" — $2.00 — tutup 2026-12-12T19:25Z (02:25 WIB lusa).
+Untuk tiap bounty: ambil requirements via mf_api.py, download kit ke ~/workspace/makefun/batch-20261211/<slug>-kit, baca RULES.txt + competition.yaml, bangun entri di repo sendiri ~/workspace/makefun/batch-20261211/<slug>/, grade lokal, kit check, cek kuota, submit. Simpan ringkasan per bounty (requirements, quota, grade, submission id, claim code) di ~/workspace/makefun/batch-20261211/<slug>-summary.json.
+Laporan akhir ke saya, per bounty: SUBMITTED (judul, hadiah, submission id lengkap, claim code, commit, grade lokal) atau DILEWATI/DIBLOKIR (alasan persis) atau GAGAL (error + apa yang sudah dicoba). Laporkan hanya yang terverifikasi dari output tool/server.
